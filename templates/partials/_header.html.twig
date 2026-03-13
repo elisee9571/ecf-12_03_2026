@@ -1,0 +1,19 @@
+<header>
+    <nav class="navbar bg-body-tertiary">
+        <div class="container-fluid">
+            <a class="navbar-brand fs-4 fw-medium" href="{{ path('app_index') }}">Todo List</a>
+
+            {% if app.user %}
+                <div class="col-md-3 text-end">
+                    <a href="#" class="btn btn-outline-primary me-2">Profile</a>
+                    <a href="{{ path('app_logout') }}" class="btn btn-danger">Logout</a>
+                </div>
+            {% else %}
+                <div class="col-md-3 text-end">
+                    <a href="{{ path('app_login') }}" class="btn btn-outline-primary me-2">Login</a>
+                    <a href="{{ path('app_register') }}" class="btn btn-primary">Sign-up</a>
+                </div>
+            {% endif %}
+        </div>
+    </nav>
+</header>

@@ -1,0 +1,57 @@
+@import "~bootstrap/scss/bootstrap";
+
+body {
+  background: var(--bs-light);
+
+  #main {
+    background: #FFF;
+    border-radius: 18px;
+    height: calc(100vh - 61px);
+    width: calc(100vw - 25px);
+  }
+
+  /* for each scss */
+  $variants: 10;
+  @for $i from 1 through $variants {
+    .card:nth-child(#{$i}) {
+      background: oklch(92% 0.08 random(360));
+    }
+  }
+
+  .card {
+    min-height: 225px;
+    border: 1px solid var(--bs-light);
+    border-radius: 12px;
+
+    .card-header{
+      background: transparent;
+      border: none;
+    }
+
+    .card-body {
+      border: none;
+    }
+
+    .card-footer {
+      background: transparent;
+      border: none;
+    }
+
+    button.dropdown-toggle {
+      position: relative;
+      padding: 15px;
+
+      &::before {
+        content: '...';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+      }
+
+      &::after {
+        display: none;
+      }
+    }
+  }
+}

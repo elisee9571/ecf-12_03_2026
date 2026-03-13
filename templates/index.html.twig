@@ -1,0 +1,51 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Home{% endblock %}
+
+{% block body %}
+    {% set currentPage = app.request.query.get('page', 1) %}
+    {% set size = app.request.query.get('size', 10) %}
+    {% set countPage = (count / size)|round(0, 'ceil') %}
+
+    <div class="d-grid gap-2 d-md-flex justify-content-md-end pb-4 border-bottom border-1 border-light-subtle">
+
+        <div></div>
+
+        <form action="" method="get">
+            <input type="search" name="q" placeholder="Search..." class="form-control">
+        </form>
+
+        <a href="{{ path('app_task_new') }}"
+           class="btn btn-primary d-flex justify-content-center justify-md-content-between align-items-center gap-1">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor"
+                 class="bi bi-plus" viewBox="0 0 16 16">
+                <path d="M8 4a.5.5 0 0 1 .5.5v3h3a.5.5 0 0 1 0 1h-3v3a.5.5 0 0 1-1 0v-3h-3a.5.5 0 0 1 0-1h3v-3A.5.5 0 0 1 8 4"/>
+            </svg>
+            Add New list
+        </a>
+    </div>
+
+    <div class="py-4">
+
+        <div class="d-flex justify-content-between align-items-center">
+            <form action="" method="get" class="">
+                <select class="form-select" name="status" id="status">
+                    <option value="">All</option>
+                    <option value="in_progress" {{ app.request.query.get('status') === 'in_progress' ? 'selected' : '' }}>In progress</option>
+                    <option value="completed" {{ app.request.query.get('status') === 'completed' ? 'selected' : '' }}>Completed</option>
+                </select>
+            </form>
+
+            {% include 'partials/_pagination.html.twig' %}
+        </div>
+
+        <div class="py-4 row">
+            {% for task in tasks %}
+                {% include'partials/_card.html.twig' with {
+                    task: task
+                } %}
+            {% endfor %}
+        </div>
+    </div>
+
+{% endblock %}

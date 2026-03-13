@@ -1,0 +1,12 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Edit list{% endblock %}
+
+{% block body %}
+
+    <h1>Edit list</h1>
+    <a href="{{ path('app_index') }}" class="btn btn-outline-secondary">Back</a>
+
+    {% include 'task/_form.html.twig' %}
+
+{% endblock %}
