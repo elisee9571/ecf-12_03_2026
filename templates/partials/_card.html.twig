@@ -1,7 +1,8 @@
 <div class="card py-2 col-12 col-md-6 col-lg-4">
     <div class="card-header d-flex justify-content-between align-items-center">
         <form action="{{ path('app_task_handle_change_status', {id:task.id}) }}" method="post">
-            <input class="handle-change-status" type="checkbox" name="status">
+            <input class="handle-change-status" type="checkbox"
+                   name="status" {{ task.status === 'COMPLETED' ? 'checked' : '' }}>
         </form>
 
         <h2 class="fs-5 mb-0">{{ task.title|u.truncate(25, '...') }}</h2>

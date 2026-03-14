@@ -3,16 +3,20 @@
 {% block title %}Home{% endblock %}
 
 {% block body %}
-    {% set currentPage = app.request.query.get('page', 1) %}
-    {% set size = app.request.query.get('size', 10) %}
-    {% set countPage = (count / size)|round(0, 'ceil') %}
 
     <div class="d-grid gap-2 d-md-flex justify-content-md-end pb-4 border-bottom border-1 border-light-subtle">
 
         <div></div>
 
         <form action="" method="get">
-            <input type="search" name="q" placeholder="Search..." class="form-control">
+            {% for key, value in app.request.query.all %}
+                {% if key not in ['q', 'size', 'page'] %}
+                    <input type="hidden" name="{{ key }}" value="{{ value }}">
+                {% endif %}
+            {% endfor %}
+
+            <input type="hidden" name="page" value="1">
+            <input type="search" name="q" placeholder="Search..." class="form-control" value="{{ app.request.query.get('q') ?? '' }}">
         </form>
 
         <a href="{{ path('app_task_new') }}"
@@ -28,9 +32,11 @@
     <div class="py-4">
 
         <div class="d-flex justify-content-between align-items-center">
-            <form action="" method="get" class="">
+            <form action="" method="get">
+                <input type="hidden" name="page" value="1">
+
                 <select class="form-select" name="status" id="status">
-                    <option value="">All</option>
+                    <option value="all">All</option>
                     <option value="in_progress" {{ app.request.query.get('status') === 'in_progress' ? 'selected' : '' }}>In progress</option>
                     <option value="completed" {{ app.request.query.get('status') === 'completed' ? 'selected' : '' }}>Completed</option>
                 </select>

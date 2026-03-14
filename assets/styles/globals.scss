@@ -6,7 +6,7 @@ body {
   #main {
     background: #FFF;
     border-radius: 18px;
-    height: calc(100vh - 61px);
+    min-height: calc(100vh - 61px);
     width: calc(100vw - 25px);
   }
 

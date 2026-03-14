@@ -11,8 +11,10 @@ async function handleChangeStatus(form) {
 }
 
 for (const c of checkbox) {
-    c.addEventListener('click', (e) => {
+    c.addEventListener('click', async (e) => {
         const form = e.target.parentNode;
-        handleChangeStatus(form);
+        await handleChangeStatus(form);
+
+        window.location.reload();
     });
 }

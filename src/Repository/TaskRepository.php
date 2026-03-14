@@ -18,35 +18,48 @@ class TaskRepository extends ServiceEntityRepository
         parent::__construct($registry, Task::class);
     }
 
-    public function findByTitle(User|UserInterface $user, string $q): array
+    public function findPaginate(
+        User|UserInterface $user,
+        ?int               $page = 1,
+        ?int               $size = 10,
+        ?string            $q = null,
+        ?string            $status = null,
+    ): array
     {
-        return $this->createQueryBuilder('t')
-            ->where('t.title LIKE :q')
-            ->andWhere('t.user = :userId')
-            ->setParameter('q', '%' . $q . '%')
-            ->setParameter('userId', $user->getId())
-            ->getQuery()
-            ->getResult();
-    }
-
-    public function findPaginate(User|UserInterface $user, ?int $page = 1, ?int $size = 10): array
-    {
+        $page = max(1, (int)$page);
+        $size = max(10, (int)$size);
         $offset = ($page - 1) * $size;
 
-        $count = $this->createQueryBuilder('t')
+        $countQueryBuilder = $this->createQueryBuilder('t')
             ->select('COUNT(t)')
             ->where('t.user = :userId')
-            ->setParameter('userId', $user->getId())
-            ->getQuery()
-            ->getSingleScalarResult();
+            ->setParameter('userId', $user->getId());
 
-        $tasks = $this->createQueryBuilder('t')
+
+        $tasksQueryBuilder = $this->createQueryBuilder('t')
             ->where('t.user = :userId')
             ->setParameter('userId', $user->getId())
             ->setFirstResult($offset)
-            ->setMaxResults($size)
-            ->getQuery()
-            ->getResult();
+            ->setMaxResults($size);
+
+        if (!empty($q)) {
+            $countQueryBuilder->andWhere('t.title LIKE :q')
+                ->setParameter('q', '%' . $q . '%');
+
+            $tasksQueryBuilder->andWhere('t.title LIKE :q')
+                ->setParameter('q', '%' . $q . '%');
+        }
+
+        if (!empty($status)) {
+            $countQueryBuilder->andWhere('t.status = :status')
+                ->setParameter('status', $status);
+
+            $tasksQueryBuilder->andWhere('t.status = :status')
+                ->setParameter('status', $status);
+        }
+
+        $count = $countQueryBuilder->getQuery()->getSingleScalarResult();
+        $tasks = $tasksQueryBuilder->getQuery()->getResult();
 
         return [
             'tasks' => $tasks,

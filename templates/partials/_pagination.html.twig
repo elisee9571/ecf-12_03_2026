@@ -6,7 +6,7 @@
 {% if countPage > 1 %}
     <div class="pagination">
         <nav aria-label="pagination">
-            <ul class="pagination">
+            <ul class="pagination mb-0">
                 <li class="page-item">
                     <a class="page-link {% if currentPage == 1 %}disabled{% endif %}"
                        href="{{ path(app.request.attributes.get('_route'), routeParams|merge({'page': 1})) }}">
